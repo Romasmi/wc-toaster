@@ -1,0 +1,57 @@
+{
+  "name": "wc-toaster",
+  "version": "1.0.0",
+  "description": "A lightweight, framework-agnostic toaster web component for showing clean, customizable notifications.",
+  "keywords": [
+    "toaster",
+    "web-component",
+    "notification",
+    "toast"
+  ],
+  "homepage": "https://github.com/Romasmi/wc-toaster#readme",
+  "bugs": {
+    "url": "https://github.com/Romasmi/wc-toaster/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Romasmi/wc-toaster.git"
+  },
+  "license": "ISC",
+  "author": "Roman Smirnov",
+  "type": "module",
+  "main": "dist/toaster.min.js",
+  "module": "dist/toaster.esm.js",
+  "exports": {
+    ".": {
+      "browser": "./dist/toaster.min.js",
+      "import": "./dist/toaster.esm.js",
+      "default": "./dist/toaster.min.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w",
+    "demo": "node scripts/serve-demo.js",
+    "pretest": "playwright install chromium",
+    "test": "web-test-runner --files \"test/**/*.test.js\" --node-resolve --playwright --browsers chromium",
+    "test:watch": "web-test-runner --files \"test/**/*.test.js\" --node-resolve --playwright --browsers chromium --watch",
+    "test:browser": "echo \"Open test/index.html in a browser\"",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@web/test-runner": "^0.15.3",
+    "@web/test-runner-playwright": "^0.11.0",
+    "@open-wc/testing": "^4.0.0",
+    "playwright": "^1.47.2",
+    "lit": "^3.1.0",
+    "rollup": "^4.21.0"
+  }
+}
