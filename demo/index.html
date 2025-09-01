@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wc-toaster demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>wc-toaster demo</h1>
+    <p>A lightweight toast notifications Web Component.</p>
+  </header>
+
+  <wc-toaster id="demo-toaster" position="top-right"></wc-toaster>
+
+  <main>
+    <section class="controls">
+      <div class="row">
+        <label>Message
+          <input id="msg" value="Hello from wc-toaster!">
+        </label>
+      </div>
+      <div class="row">
+        <label>Variant
+          <select id="variant">
+            <option value="info">info</option>
+            <option value="success">success</option>
+            <option value="warn">warn</option>
+            <option value="error">error</option>
+          </select>
+        </label>
+        <label>Duration (ms)
+          <input id="duration" type="number" value="4000" min="0" step="500">
+        </label>
+        <label>Position
+          <select id="position">
+            <option>top-right</option>
+            <option>top-left</option>
+            <option>bottom-right</option>
+            <option>bottom-left</option>
+            <option>top-center</option>
+            <option>bottom-center</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <button id="show">Show toast</button>
+        <button id="info">Info</button>
+        <button id="success">Success</button>
+        <button id="warn">Warn</button>
+        <button id="error">Error</button>
+      </div>
+    </section>
+
+    <section class="notes">
+      <p>Try hovering a toast to pause auto-dismiss. Use the × button to dismiss manually.</p>
+    </section>
+  </main>
+
+  <script src="../dist/toaster.min.js"></script>
+  <script src="script.js" type="module"></script>
+</body>
+</html>
